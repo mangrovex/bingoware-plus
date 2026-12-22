@@ -11,7 +11,7 @@ let espera = null;   // bola que todavía no se revela
 
 function pintar(p, entra = false) {
   visto = p;
-  $("#titulo").textContent = p?.titulo || "Bingoware";
+  $("#titulo").textContent = p?.titulo || "Bingoware Plus";
   const bolas = p?.bolas ?? [], manual = !!p?.manual;
   $("#jaula").hidden = manual;
   $("#escena").classList.toggle("manual", manual);

@@ -37,6 +37,7 @@ small { color: var(--tinta-suave); font-size: 13px; font-weight: 400; }
 #series button b { display: block; font-size: 19px; font-weight: 850; font-stretch: 120%; line-height: 1.2; }
 #series button:hover { background: rgb(255 255 255 / .1); }
 #series button[aria-current] { background: var(--pared); color: var(--tinta); }
+#acerca { font-size: 12px; opacity: .75; padding: 4px 8px 0; line-height: 1.35; }
 #lateral > button { border-color: rgb(255 255 255 / .55); font-size: 14px; }
 #lateral > button:hover { background: rgb(255 255 255 / .14); }
 #lateral > .primario { background: var(--O); color: var(--tinta); border-color: var(--O); }

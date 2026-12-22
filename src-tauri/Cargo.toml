@@ -1,6 +1,8 @@
 [package]
 name = "bingoware"
-version = "0.7.0"
+version = "0.7.1"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/mangrovex/bingoware"
 description = "Tablas de bingo y bolillero virtual"
 authors = ["Manuel Vega Ulloa"]
 edition = "2021"

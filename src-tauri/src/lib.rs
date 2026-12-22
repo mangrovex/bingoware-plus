@@ -316,7 +316,7 @@ fn abrir_publico(app: AppHandle) -> Resultado<()> {
         .find(|m| aqui.is_some_and(|p| p != *m.position()));
 
     let ventana = WebviewWindowBuilder::new(&app, PUBLICO, WebviewUrl::App("publico.html".into()))
-        .title("Bingoware, pantalla del público")
+        .title("Bingoware Plus, pantalla del público")
         .inner_size(1120.0, 660.0)
         .min_inner_size(640.0, 400.0)
         .build()
@@ -396,5 +396,5 @@ pub fn run() {
             crear_pdf
         ])
         .run(tauri::generate_context!())
-        .expect("no se pudo iniciar Bingoware");
+        .expect("no se pudo iniciar Bingoware Plus");
 }

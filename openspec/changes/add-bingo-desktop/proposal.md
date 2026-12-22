@@ -32,7 +32,7 @@ bolillero virtual; y verificar si alguna tabla del conjunto generado hace bingo.
 - Bingoware no incluye un archivo de licencia; por eso esta versión es código nuevo.
 
 ## Decisiones de Manuel (2026-12-22)
-- La aplicación se llama **Bingoware**.
+- La aplicación se llama **Bingoware Plus** y se publica con licencia AGPL-3.0 o posterior.
 - Si varias tablas cantan con la misma bola, todas ganan: se sortea el premio y las restantes reciben premio consuelo.
 
 - Se pueden crear varios diseños y figuras propias.
