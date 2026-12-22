@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bingoware</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <nav id="lateral" aria-label="Series de tablas">
+    <h2>Series</h2>
+    <div id="series"></div>
+    <button id="btn-nueva" class="primario">Nueva serie</button>
+    <button id="btn-disenos">Diseños de tabla</button>
+    <button id="btn-importar">Importar serie antigua</button>
+    <input id="archivo" type="file" hidden>
+  </nav>
+
+  <main>
+    <section id="vacio" hidden>
+      <h1>Crea tu primera serie de tablas</h1>
+      <p>Elige cuántas tablas necesitas. Luego las imprimes, las repartes y sacas las bolas desde aquí.</p>
+      <button id="btn-primera" class="primario">Nueva serie</button>
+    </section>
+
+    <section id="abierta" hidden>
+      <header>
+        <h1 id="titulo"></h1>
+        <button id="btn-publico">Abrir pantalla del público</button>
+        <div class="pestanas" role="tablist">
+          <button role="tab" id="tab-tablas" aria-controls="vista-tablas">Tablas</button>
+          <button role="tab" id="tab-juego" aria-controls="vista-juego">Jugar</button>
+        </div>
+      </header>
+
+      <div id="vista-tablas" role="tabpanel" aria-labelledby="tab-tablas">
+        <div class="barra">
+          <button id="btn-pdf" class="primario">Imprimir tablas</button>
+          <button id="btn-editar">Editar textos y diseño</button>
+          <button id="btn-eliminar">Eliminar serie</button>
+          <span class="hueco"></span>
+          <button id="pag-antes" aria-label="Página anterior">‹</button>
+          <span id="pag-texto"></span>
+          <button id="pag-despues" aria-label="Página siguiente">›</button>
+        </div>
+        <div id="rejilla"></div>
+      </div>
+
+      <div id="vista-juego" role="tabpanel" aria-labelledby="tab-juego">
+        <div id="bolillero">
+          <canvas id="jaula" aria-hidden="true"></canvas>
+          <div id="salida" aria-live="polite"></div>
+          <form id="form-manual">
+            <label for="num-manual">Número que salió</label>
+            <div><input id="num-manual" type="number" min="1" max="75" required><button class="primario">Registrar</button></div>
+          </form>
+          <button id="btn-sacar" class="primario grande">Sacar bola</button>
+          <div id="fila-auto">
+            <button id="btn-auto" aria-pressed="false">Sacar solo</button>
+            <label>cada <select id="cada"><option value="3">3 s</option><option value="5" selected>5 s</option><option value="8">8 s</option><option value="12">12 s</option><option value="20">20 s</option></select></label>
+          </div>
+          <div class="par">
+            <button id="btn-repetir">Repetir canto</button>
+            <button id="btn-canto">Voz y chistes</button>
+          </div>
+          <div class="par">
+            <button id="btn-deshacer">Deshacer última</button>
+            <button id="btn-reiniciar">Reiniciar partida</button>
+          </div>
+        </div>
+
+        <div id="mesa">
+          <div id="tablero" aria-label="Bolas que han salido"></div>
+          <div id="resultados">
+            <div id="ganadoras">
+              <div class="cabeza"><h2>Figuras</h2><button id="btn-config">Figuras y ajustes</button></div>
+              <div id="lista"></div>
+            </div>
+            <div id="verificar">
+              <form id="form-verificar" class="cabeza">
+                <h2><label for="num-tabla">Verificar tabla</label></h2>
+                <input id="num-tabla" type="text" autocomplete="off" placeholder="Número">
+                <button>Verificar</button>
+              </form>
+              <div id="revision"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlg-serie">
+    <form>
+      <h2></h2>
+      <div class="solo-nueva dos">
+        <label>Código <input name="id" maxlength="12" pattern="[A-Za-z0-9\-]+" title="Letras sin tilde, números o guiones"><small>Va delante del número: A0001</small></label>
+        <label class="solo-generar">Cantidad de tablas <input name="cantidad" type="number" min="1" max="5000" value="100"><small>Hasta 5000</small></label>
+      </div>
+      <label class="solo-nueva solo-generar">Casilla libre
+        <select name="libre"><option value="centro">Al centro</option><option value="aleatoria">En una posición al azar</option><option value="ninguna">Sin casilla libre</option></select></label>
+      <div class="dos">
+        <label>Título impreso <input name="titulo" maxlength="60"></label>
+        <label>Diseño <select name="diseno"></select></label>
+      </div>
+      <label>Texto al pie <input name="pie" maxlength="90"></label>
+      <label>Nombres de los jugadores <textarea name="nombres" rows="4" placeholder="Uno por línea, en el orden de las tablas"></textarea></label>
+      <p class="error" role="alert"></p>
+      <menu><button type="button" class="cerrar">Cancelar</button><button class="primario aceptar"></button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-pdf">
+    <form>
+      <h2>Imprimir tablas</h2>
+      <div class="dos">
+        <label>Desde la tabla <input name="desde" type="number" min="1" required></label>
+        <label>Hasta la tabla <input name="hasta" type="number" min="1" required></label>
+      </div>
+      <label>Tablas por hoja A4 <select name="porHoja"><option>1</option><option>2</option><option selected>4</option></select></label>
+      <p>Se guarda un PDF en Descargas y se abre para que lo imprimas.</p>
+      <p class="error" role="alert"></p>
+      <menu><button type="button" class="cerrar">Cancelar</button><button class="primario">Crear PDF</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-config">
+    <form>
+      <h2>Figuras y ajustes</h2>
+      <fieldset><legend>Figuras que ganan</legend><div id="figuras"></div></fieldset>
+      <p class="nota">La línea es horizontal o vertical. Si eliges también cuatro esquinas, la línea se juega después.</p>
+      <button type="button" id="btn-figura">Crear figura propia</button>
+      <div id="editor-propia" hidden>
+        <div id="propia" class="mini editable"></div>
+        <div>
+          <label>Nombre de la figura <input id="nombre-figura" maxlength="30"></label>
+          <p>Marca las casillas que hay que completar.</p>
+          <p class="error" id="error-figura" role="alert"></p>
+          <div class="botones">
+            <button type="button" id="guardar-figura" class="primario">Guardar figura</button>
+            <button type="button" id="eliminar-figura">Eliminar</button>
+            <button type="button" id="cancelar-figura">Cancelar</button>
+          </div>
+        </div>
+      </div>
+      <div class="dos">
+        <label>Tablas en juego <input name="enJuego" type="number" min="1" required><small></small></label>
+        <label>Bolas <select name="manual"><option value="">Las saca el bolillero</option><option value="1">Las registro yo (bolillero físico)</option></select></label>
+      </div>
+      <p class="error" role="alert"></p>
+      <menu><button type="button" class="cerrar">Cancelar</button><button class="primario">Guardar ajustes</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-disenos">
+    <form>
+      <h2>Diseños de tabla</h2>
+      <div id="disenos" role="group" aria-label="Diseños"></div>
+      <div id="editor-diseno">
+        <div id="muestra-diseno"></div>
+        <div class="campos">
+          <label>Nombre <input name="nombre" maxlength="30" required></label>
+          <div class="tres">
+            <label>Encabezado <input name="color" type="color"></label>
+            <label>Fondo <input name="fondo" type="color"></label>
+            <label>Números <input name="numeros" type="color"></label>
+          </div>
+          <label>Símbolo de la casilla libre <select name="simbolo"><option value="estrella">Estrella</option><option value="corazon">Corazón</option><option value="rombo">Rombo</option><option value="circulo">Círculo</option></select></label>
+          <label>Casillas <select name="cuadricula"><option value="lineas">Unidas por líneas</option><option value="separada">Separadas</option></select></label>
+        </div>
+      </div>
+      <p id="nota-diseno"></p>
+      <p class="error" role="alert"></p>
+      <menu><button type="button" id="eliminar-diseno">Eliminar diseño</button><span class="hueco"></span><button type="button" class="cerrar">Cerrar</button><button class="primario aceptar">Guardar diseño</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-canto">
+    <form>
+      <h2>Voz y chistes</h2>
+      <div class="dos">
+        <label class="marca"><input name="activo" type="checkbox"> Cantar las bolas en voz alta</label>
+        <label class="marca"><input name="chistes" type="checkbox"> Decir y mostrar el chiste</label>
+        <label>Voz <select name="voz"></select></label>
+        <label>Velocidad <select name="velocidad"><option value="0.8">Lenta</option><option value="1">Normal</option><option value="1.2">Rápida</option></select></label>
+      </div>
+      <p id="sin-voz" class="error" hidden>Este equipo no tiene una voz en español. Agrégala en los ajustes de accesibilidad del sistema.</p>
+      <div id="dichos"></div>
+      <p class="error" role="alert"></p>
+      <menu><button type="button" id="dichos-originales">Volver a los originales</button><span class="hueco"></span><button type="button" class="cerrar">Cancelar</button><button class="primario">Guardar</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-confirmar">
+    <form method="dialog">
+      <h2></h2><p></p>
+      <menu><button value="">Cancelar</button><button class="primario" value="si"></button></menu>
+    </form>
+  </dialog>
+
+  <div id="aviso" role="status" hidden></div>
+</body>
+</html>
