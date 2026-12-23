@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bingoware Plus: el bingo de tu sala, con bolillero, voz y chistes</title>
+  <meta name="description" content="Aplicación libre para dirigir un bingo de 75 bolas: imprime tablas, saca las bolas, las canta y verifica quién ganó. Fork de Bingoware, migrado de PHP a Rust con Claude.">
+  <meta property="og:title" content="Bingoware Plus">
+  <meta property="og:description" content="El bingo de tu sala, con bolillero, voz y chistes. Software libre.">
+  <meta property="og:image" content="https://mangrovex.github.io/bingoware-plus/img/compartir.jpg">
+  <meta property="og:url" content="https://mangrovex.github.io/bingoware-plus/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icono.png">
+  <link rel="stylesheet" href="sitio.css">
+  <script type="module" src="sitio.js"></script>
+</head>
+<body>
+  <header class="tope">
+    <a class="marca" href="#inicio">Bingoware Plus</a>
+    <nav aria-label="Principal">
+      <a href="#juego">Cómo se juega</a>
+      <a href="#historia">Historia</a>
+      <a href="#instalar">Instalar</a>
+      <a href="https://github.com/mangrovex/bingoware-plus">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="portada">
+      <div class="presenta">
+        <h1>El bingo de tu sala, con bolillero, voz y chistes</h1>
+        <p>Imprime las tablas, saca las bolas y verifica quién ganó. Es una aplicación libre para tu computadora y funciona sin internet.</p>
+        <div class="acciones">
+          <a class="boton lleno" href="#instalar">Instalar Bingoware Plus</a>
+          <a class="boton" href="https://github.com/mangrovex/bingoware-plus">Ver el código</a>
+        </div>
+        <p class="origen">Es un fork de <a href="https://sourceforge.net/projects/bingoware/">Bingoware</a>, de Frédéric Demers, migrado de PHP a Rust con Claude.</p>
+      </div>
+      <div class="demo">
+        <canvas id="jaula" aria-hidden="true"></canvas>
+        <div class="mando">
+          <div id="actual" aria-live="polite"><p>Pruébalo: saca la primera bola.</p></div>
+          <button id="sacar" class="boton lleno grande">Sacar bola</button>
+          <label><input id="voz" type="checkbox"> Cantarla en voz alta</label>
+        </div>
+      </div>
+      <div id="tablero" aria-label="Bolas que han salido"></div>
+    </section>
+
+    <section id="juego">
+      <h2>Cómo se juega</h2>
+      <ol class="pasos">
+        <li><h3>Genera las tablas</h3><p>Hasta 5000 por serie, sin ninguna repetida, con el nombre de cada jugador si quieres.</p></li>
+        <li><h3>Imprímelas</h3><p>En PDF, con una, dos o cuatro tablas por hoja A4.</p></li>
+        <li><h3>Saca las bolas</h3><p>Una por una, en automático, o registra las de tu bolillero físico.</p></li>
+        <li><h3>Espera el grito</h3><p>El sistema sabe qué tablas completaron la figura, pero el juego sigue hasta que alguien cante bingo.</p></li>
+        <li><h3>Entrega el premio</h3><p>Presionas la tabla que cantó y la voz la anuncia. Si cantan varias a la vez, se sortea el premio y las demás reciben consuelo.</p></li>
+      </ol>
+    </section>
+
+    <section class="pantallas">
+      <h2>Una pantalla para el público y otra para quien dirige</h2>
+      <figure class="ancha">
+        <img src="img/publico.webp" width="1500" alt="Pantalla del público: bolillero, bola G 48 en grande, el dicho «El que no juega», las bolas anteriores y el tablero de 75 números" loading="lazy">
+        <figcaption>En el proyector, la sala ve el bolillero, la bola y su chiste. Nada delata quién está por ganar.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/dirige.webp" width="1760" alt="Pantalla de quien dirige: además del bolillero, muestra las tres tablas que completaron la línea y la tabla K0002 con sus números marcados" loading="lazy">
+        <figcaption>En tu computadora ves además qué tablas completaron cada figura, y verificas la de quien cantó con solo escribir su número.</figcaption>
+      </figure>
+    </section>
+
+    <section class="gusto">
+      <h2>Tus tablas, tus figuras, tus chistes</h2>
+      <div class="trio">
+        <figure><img src="img/hoja.webp" alt="Hoja impresa con cuatro tablas de bingo rojas, con nombre de jugador y código" loading="lazy"><figcaption><h3>Listas para recortar</h3>Cada tabla lleva su código, tu título y un texto al pie.</figcaption></figure>
+        <figure><img src="img/disenos.webp" alt="Editor de diseños con colores, símbolo de la casilla libre y tipo de cuadrícula" loading="lazy"><figcaption><h3>Diseños propios</h3>Elige los colores, el símbolo de la casilla libre y la cuadrícula.</figcaption></figure>
+        <figure><img src="img/figuras.webp" alt="Ajustes de figuras, con once incluidas y varias dibujadas por el usuario" loading="lazy"><figcaption><h3>Figuras a mano</h3>Vienen once, desde cuatro esquinas hasta tabla llena, y dibujas las que quieras.</figcaption></figure>
+      </div>
+      <p class="dichos">El 11 son <q>las canillas del flaco</q>, el 22 <q>los dos patitos</q> y el 31 llega <q>a quemar el año viejo</q>. Hay un dicho para cada bola, y puedes cambiarlos todos.</p>
+    </section>
+
+    <section id="historia">
+      <div class="relato">
+        <h2>Una invitación de 2003</h2>
+        <p>Frédéric Demers tuvo que organizar un bingo y notó que no podía fotocopiar las tablas: todos ganarían a la vez. Así nació Bingoware, un programa libre en PHP que generaba tablas distintas, sacaba los números y encontraba a las ganadoras.</p>
+        <p>En sus preguntas frecuentes de 2003 dejó una puerta abierta para llevarlo a otro lenguaje:</p>
+        <blockquote lang="en"><p>“anyone is welcome to copy the code and convert it”</p><footer lang="es">Frédéric Demers. Cualquiera puede copiar el código y convertirlo; la condición es que siga siendo libre.</footer></blockquote>
+        <p>Bingoware Plus toma esa invitación 23 años después. Es un fork en espíritu y en funciones: conserva la idea, las figuras y hasta lee las series de tablas del programa original. El código y los gráficos se escribieron de nuevo.</p>
+      </div>
+
+      <div class="gracias">
+        <h3>Gracias, Frédéric</h3>
+        <p>Por crear Bingoware, compartirlo como software libre y explicarlo con tanta paciencia. Este proyecto existe porque el tuyo existió primero.</p>
+        <p>Gracias también a <strong>Mike Suetkamp</strong>, que probó el programa original y le dio sus gráficos.</p>
+        <p><a href="https://sourceforge.net/projects/bingoware/">Visita el proyecto original en SourceForge</a></p>
+      </div>
+
+      <div class="migracion">
+        <h2>De PHP a Rust, con Claude</h2>
+        <p>Manuel Vega Ulloa dirigió la migración desde Guayaquil, Ecuador: puso las reglas del juego, los primeros chistes y las decisiones. Claude, la inteligencia artificial de Anthropic, leyó el programa original y escribió la especificación, el código en Rust y las pruebas.</p>
+        <table>
+          <thead><tr><th scope="col"><span class="oculto">Aspecto</span></th><th scope="col">Bingoware 1.5</th><th scope="col">Bingoware Plus</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Lenguaje</th><td>PHP</td><td>Rust, con Tauri 2</td></tr>
+            <tr><th scope="row">Para usarlo</th><td>Servidor web y navegador</td><td>Una aplicación de escritorio</td></tr>
+            <tr><th scope="row">Tablas repetidas</th><td>No lo comprobaba</td><td>Nunca dentro de una serie</td></tr>
+            <tr><th scope="row">Figuras propias</th><td>Editando las incluidas</td><td>Todas las que quieras, con nombre</td></tr>
+            <tr><th scope="row">Pantalla para el público</th><td>No</td><td>Sí</td></tr>
+            <tr><th scope="row">Canto de las bolas</th><td>No</td><td>Con voz y chistes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="instalar">
+      <h2>Instalar</h2>
+      <p>Por ahora se compila desde el código. Necesitas <a href="https://rustup.rs">Rust</a> y los <a href="https://tauri.app/start/prerequisites/">requisitos de Tauri</a> para tu sistema: macOS, Windows o Linux.</p>
+      <pre tabindex="0"><code>git clone https://github.com/mangrovex/bingoware-plus
+cd bingoware-plus/src-tauri
+cargo run</code></pre>
+      <p>Para crear el instalador:</p>
+      <pre tabindex="0"><code>cargo install tauri-cli --version "^2" --locked
+cargo tauri build</code></pre>
+      <p>¿Encontraste un error o tienes un chiste mejor? <a href="https://github.com/mangrovex/bingoware-plus/issues">Cuéntalo en GitHub</a>.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Bingoware Plus es software libre con licencia <a href="https://github.com/mangrovex/bingoware-plus/blob/main/LICENSE">AGPL-3.0 o posterior</a>, sin garantía. Copyright 2026 Manuel Vega Ulloa.</p>
+    <p>Bingoware original: Frédéric Demers, GPL versión 2. Tipografía Archivo, licencia SIL OFL.</p>
+  </footer>
+</body>
+</html>

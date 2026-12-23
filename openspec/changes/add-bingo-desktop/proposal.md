@@ -29,7 +29,8 @@ bolillero virtual; y verificar si alguna tabla del conjunto generado hace bingo.
 
 ## Impact
 - El código PHP no se modifica ni se reutiliza. Los gráficos son nuevos.
-- Bingoware no incluye un archivo de licencia; por eso esta versión es código nuevo.
+- Los archivos de Bingoware 1.5 no traen licencia, pero su página en SourceForge indica GPL versión 2 y su FAQ permite
+  convertirlo si sigue siendo libre. Esta versión es código nuevo, se presenta como fork y agradece a su autor.
 
 ## Decisiones de Manuel (2026-12-22)
 - La aplicación se llama **Bingoware Plus** y se publica con licencia AGPL-3.0 o posterior.

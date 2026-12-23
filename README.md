@@ -4,6 +4,25 @@ Aplicación de escritorio para bingo de 75 bolas (no loto): genera tablas, las i
 saca las bolas y verifica qué tablas del conjunto generado ganan. Una figura termina
 cuando registras la tabla que cantó bingo; si cantan varias a la vez, se sortea el premio y las demás reciben consuelo. Hecha con Tauri 2 y Rust.
 
+**Sitio:** https://mangrovex.github.io/bingoware-plus/
+
+![Pantalla del público](docs/img/publico.webp)
+
+## Un fork de Bingoware
+
+Bingoware Plus es un fork de [Bingoware](https://sourceforge.net/projects/bingoware/), creado por **Frédéric Demers** en 2002
+y publicado como software libre (GPL versión 2, según su página en SourceForge). En 2003 su autor invitó a cualquiera a
+convertirlo a otro lenguaje, con la condición de que siguiera siendo libre. Este proyecto toma esa invitación.
+
+Conserva la idea, las figuras y la lectura de sus series de tablas. El código y los gráficos son nuevos: no incluye archivos
+del original.
+
+**Gracias, Frédéric**, por crear Bingoware y compartirlo. Gracias también a **Mike Suetkamp**, que probó el programa original
+y aportó sus gráficos.
+
+**Migrado de PHP a Rust con [Claude](https://claude.ai), de Anthropic**, bajo la dirección de Manuel Vega Ulloa: Claude leyó
+el programa original y escribió la especificación, el código y las pruebas.
+
 ## Compilar en macOS
 
 Requisitos, una sola vez:
@@ -52,12 +71,11 @@ con los requisitos de https://tauri.app/start/prerequisites/. Cada sistema compi
 | `ui/app.js` | Pantalla de quien dirige |
 | `ui/voz.js` | Canto con la voz del sistema |
 | `ui/publico.js` | Pantalla del público |
+| `docs/` | Sitio web |
 | `openspec/` | Especificación; cada prueba cita su COMP |
 
 En macOS los datos se guardan en `~/Library/Application Support/com.mangrovex.bingoware/`.
 Copia esa carpeta para respaldarlos: sin la serie guardada no se pueden verificar las tablas impresas.
-
-Reescritura desde cero, inspirada en Bingoware 1.5 de Frédéric Demers (2003). No usa su código ni sus gráficos.
 
 ## Licencia
 
