@@ -1,4 +1,4 @@
-@font-face { font-family: Archivo; src: url(archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@import url("https://mangrovex.github.io/mangrovex-typeface/mangrovex.css");
 :root {
   --pared: #cfe3dc; --papel: #fff; --tinta: #1b2c6b; --suave: #42527f; --linea: #a9c6bd; --marcador: #8a2bc9;
   --B: #2463c4; --I: #d23a2e; --N: #fff; --G: #1b8a4e; --O: #f5b81f;
@@ -6,7 +6,7 @@
 }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; }
-body { font: 18px/1.55 Archivo, system-ui, sans-serif; color: var(--tinta); background: var(--pared); }
+body { font: 18px/1.55 Mangrovex, system-ui, sans-serif; color: var(--tinta); background: var(--pared); }
 h1, h2 { font-weight: 850; font-stretch: 116%; line-height: 1.08; text-wrap: balance; }
 h1 { font-size: clamp(34px, 4.5vw, 62px); }
 h2 { font-size: clamp(28px, 3.4vw, 44px); max-width: 22ch; }
@@ -121,3 +121,5 @@ pre { background: var(--tinta); color: #fff; padding: 18px 20px; border-radius: 
   th, td { padding-right: 10px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bola.entra { animation: none; } }
+
+input, select, textarea, button { font-family: inherit; }
